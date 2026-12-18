@@ -16,7 +16,7 @@ import { useSettings } from '@/lib/useSettings';
 import CarCard from '@/components/CarCard';
 import EnquiryForm from '@/components/EnquiryForm';
 
-const HERO_IMAGE = '/WhatsApp_Image_2026-12-18_at_11.14.22_AM.jpeg';
+const HERO_IMAGE = '/Everest_Auto_Empire_at_Sunset.png';
 const ABOUT_IMAGE = '/IMG_cdd9234e-2e13-4264-8052-82615bac13fb.jpg';
 
 const iconMap: Record<string, typeof ShieldCheck> = {
