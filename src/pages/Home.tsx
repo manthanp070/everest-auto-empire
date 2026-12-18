@@ -66,18 +66,20 @@ export default function Home() {
           className="absolute inset-0 bg-cover bg-no-repeat bg-[center_42%] md:bg-[center_50%]"
           style={{ backgroundImage: `url("${HERO_IMAGE}")` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/85 via-ink-950/55 to-ink-950/20" />
-        <div className="container-x relative flex min-h-[580px] flex-col justify-center py-20 md:min-h-[650px]">
-          <span className="mb-4 w-fit rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white">
-            Everest Auto Empire · Rajkot
-          </span>
-          <h1 className="max-w-2xl font-display text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-            {settings.hero_title}
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-200 sm:text-lg">
-            {settings.hero_subtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/68 to-ink-950/18" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-950/45 to-transparent" />
+        <div className="container-x relative flex min-h-[580px] items-center py-16 md:min-h-[650px] md:py-20">
+          <div className="max-w-2xl rounded-3xl border border-white/10 bg-ink-950/20 p-5 shadow-2xl backdrop-blur-[2px] sm:p-7 lg:p-8">
+            <span className="mb-4 inline-flex rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-lg shadow-black/20">
+              Everest Auto Empire · Rajkot
+            </span>
+            <h1 className="max-w-[620px] font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl xl:text-[3.5rem]">
+              {settings.hero_title}
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-100 sm:text-lg">
+              {settings.hero_subtitle}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/cars"
               className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
@@ -90,6 +92,7 @@ export default function Home() {
             >
               <Phone className="h-4 w-4" /> {settings.phone}
             </a>
+            </div>
           </div>
         </div>
       </section>
