@@ -12,31 +12,28 @@
 
 - Trustworthy, established local dealer: emphasize quality checks, documentation, fair pricing.
 - Friendly, direct, sales-appropriate tone; WhatsApp/call-first conversion focus.
-- Official branding sourced from owner-supplied real logo; gold-and-black identity aligns with premium/trustworthy positioning.
+- Gold-and-black identity aligns with premium/trustworthy positioning.
 
 ## Visual design & UX direction
 
 - Responsive mobile + desktop; mobile-first given traffic source.
 - Tailwind CSS styling; lucide-react icons (per `.bolt/prompt` conventions).
-- Real owner-supplied logo used in header, footer, and browser favicon (replacing any generic icon).
-- Real showroom interior/exterior photos used across the site instead of stock imagery.
-- Palette: **gold-and-black**, matching the logo.
-- Home hero: content sits in a dark, glass-effect panel over the showroom image with a layered gradient for readability — text must not overlay signage directly. Calmer type scale; oversized headings avoided.
-- Hero content (heading, description, phone, buttons) preserved verbatim through layout changes; do not overwrite existing copy/CTAs when restyling.
-- Responsive spacing across mobile/tablet/desktop; prevent horizontal overflow.
-- Trust badges on home; photo galleries for cars; prominent Call/WhatsApp buttons on car details.
+- Real owner-supplied logo used in header, footer, and favicon; real showroom photos used instead of stock imagery.
+- Palette: **gold-and-black**.
+- Home hero (v2, current): full previous hero removed and replaced with a cinematic showroom background, refined gold branding, bottom-aligned content composition, compact trust rail (quality checks, documentation, fair pricing), clear car-browsing and call CTAs, clean responsive behavior. Reads like a premium automotive brand rather than text over signage.
+- Responsive spacing; prevent horizontal overflow; trust badges on home; car photo galleries; prominent Call/WhatsApp buttons on car details.
 - Admin edits reflect on site immediately (data-driven content).
 
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React + Tailwind, `@/` path alias, Supabase (database, auth, storage).
 - Supabase storage bucket for car photos: public read, admin-only write.
-- Admin auth via Supabase Auth; admin account created via a one-time edge function (since removed). Credentials stored securely — never record them in memory.
+- Admin auth via Supabase Auth; admin account created via a one-time edge function (since removed). Credentials never stored in memory.
 - Router installed for public + admin routes with auth guard on admin.
 - Real contact number `+91 84010 71371` confirmed by owner; applied to all phone/WhatsApp CTAs and live site settings (site settings is source of truth).
-- Seeded 8 sample cars + testimonials as placeholders; owner to replace via admin panel. Real branding assets now in repo.
+- Seeded 8 sample cars + testimonials as placeholders; owner to replace via admin panel. Real branding assets in repo.
 - Watch for lucide icon name collisions with types (e.g., `Car`), alias if needed; CSS `@import` for fonts must precede other rules.
-- User requests stylistic fixes without content loss: always preserve existing wording, CTAs, and sections when adjusting layout/design.
+- User prefers full removal + rebuild when unhappy with a section, rather than incremental tweaks; preserve the rest of the page/functionality when doing so.
 
 ## Open questions & assumptions
 
@@ -45,3 +42,4 @@
 - Admin password change workflow assumed available via account settings; confirm with owner.
 - Domain/deployment details not yet specified.
 - Exact pricing display strategy and financing partner details pending verification.
+- Hero v2 awaits owner feedback; may need further iteration.

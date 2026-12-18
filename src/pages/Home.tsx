@@ -60,39 +60,79 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative min-h-[580px] overflow-hidden md:min-h-[650px]">
+      <section className="relative isolate min-h-[640px] overflow-hidden bg-ink-950 sm:min-h-[680px]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-no-repeat bg-[center_42%] md:bg-[center_50%]"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url("${HERO_IMAGE}")` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/68 to-ink-950/18" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-950/45 to-transparent" />
-        <div className="container-x relative flex min-h-[580px] items-center py-16 md:min-h-[650px] md:py-20">
-          <div className="max-w-2xl rounded-3xl border border-white/10 bg-ink-950/20 p-5 shadow-2xl backdrop-blur-[2px] sm:p-7 lg:p-8">
-            <span className="mb-4 inline-flex rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-lg shadow-black/20">
-              Everest Auto Empire · Rajkot
-            </span>
-            <h1 className="max-w-[620px] font-display text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl xl:text-[3.5rem]">
-              {settings.hero_title}
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-100 sm:text-lg">
-              {settings.hero_subtitle}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/cars"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
-            >
-              Browse Cars in Stock <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a
-              href={`tel:${settings.phone}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
-            >
-              <Phone className="h-4 w-4" /> {settings.phone}
-            </a>
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/76 to-ink-950/12" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950/72 via-transparent to-ink-950/10" />
+
+        <div className="container-x relative flex min-h-[640px] items-end pb-10 pt-28 sm:pb-14 md:min-h-[680px] md:pb-16">
+          <div className="grid w-full items-end gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-200">
+                <span className="h-px w-10 bg-brand-400" />
+                Everest Auto Empire · Rajkot
+              </div>
+              <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.75rem]">
+                {settings.hero_title}
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-100 sm:text-lg">
+                {settings.hero_subtitle}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/cars"
+                  className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/30 transition-all hover:bg-brand-400 hover:shadow-xl"
+                >
+                  Browse Cars in Stock <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a
+                  href={`tel:${settings.phone}`}
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition-all hover:border-brand-300/60 hover:bg-white/15"
+                >
+                  <Phone className="h-4 w-4" /> {settings.phone}
+                </a>
+              </div>
+
+              <div className="mt-9 grid max-w-xl grid-cols-3 gap-3 border-t border-white/20 pt-5 sm:gap-6">
+                <div>
+                  <p className="font-display text-sm font-bold text-white sm:text-base">170-Point</p>
+                  <p className="mt-1 text-[11px] text-ink-300 sm:text-xs">Quality check</p>
+                </div>
+                <div>
+                  <p className="font-display text-sm font-bold text-white sm:text-base">Complete</p>
+                  <p className="mt-1 text-[11px] text-ink-300 sm:text-xs">Papers & support</p>
+                </div>
+                <div>
+                  <p className="font-display text-sm font-bold text-white sm:text-base">Fair Price</p>
+                  <p className="mt-1 text-[11px] text-ink-300 sm:text-xs">No hidden charges</p>
+                </div>
+              </div>
             </div>
+
+            <aside className="hidden border-l border-white/20 pb-2 pl-6 lg:block">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-200">
+                The Everest standard
+              </p>
+              <div className="mt-5 space-y-5">
+                <div>
+                  <p className="font-display text-2xl font-bold text-white">Quality first</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-300">
+                    Carefully selected cars, checked before they reach your driveway.
+                  </p>
+                </div>
+                <div className="h-px bg-white/15" />
+                <div>
+                  <p className="font-display text-2xl font-bold text-white">Rajkot to Gujarat</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-300">
+                    Trusted guidance for buying, exchanging and owning your next car.
+                  </p>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
