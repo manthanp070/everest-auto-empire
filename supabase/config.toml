@@ -1,4 +1,13 @@
 project_id = "everest-auto-empire"
 
+# Mirrors the hosted Auth configuration required for this admin-only site.
+# Hosted projects must also be changed in the Supabase Dashboard.
+[auth]
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = false
+
 [functions.setup-admin]
 verify_jwt = false
