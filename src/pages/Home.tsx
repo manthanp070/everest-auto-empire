@@ -16,8 +16,8 @@ import { useSettings } from '@/lib/useSettings';
 import CarCard from '@/components/CarCard';
 import EnquiryForm from '@/components/EnquiryForm';
 
-const HERO_IMAGE = '/IMG_d707182a-bdba-46ac-98db-34428eacd35c.jpg';
-const ABOUT_IMAGE = '/IMG_cdd9234e-2e13-4264-8052-82615bac13fb.jpg';
+const HERO_IMAGE = '/IMG_5745.JPG.jpeg';
+const ABOUT_IMAGE = '/IMG_5749.JPG.jpeg';
 
 const iconMap: Record<string, typeof ShieldCheck> = {
   RefreshCw: ShieldCheck,

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck, FileCheck, IndianRupee, Star, Users, CarFront, ArrowRight } from 'lucide-react';
 
-const SHOWROOM_IMAGE = '/IMG_cdd9234e-2e13-4264-8052-82615bac13fb.jpg';
+const SHOWROOM_IMAGE = '/IMG_5748.JPG.jpeg';
 
 export default function About() {
   return (
