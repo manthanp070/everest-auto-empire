@@ -18,7 +18,7 @@ import { AdminAuthProvider, useAdminAuth } from '@/lib/adminAuth';
 import { Loader2 } from 'lucide-react';
 
 function RequireAdmin({ children }: { children: ReactNode }) {
-  const { session, loading } = useAdminAuth();
+  const { session, isAdmin, loading } = useAdminAuth();
   if (loading) {
     return (
       <div className="flex justify-center py-32">
@@ -26,7 +26,7 @@ function RequireAdmin({ children }: { children: ReactNode }) {
       </div>
     );
   }
-  if (!session) return <Navigate to="/admin/login" replace />;
+  if (!session || !isAdmin) return <Navigate to="/admin/login" replace />;
   return <>{children}</>;
 }
 
