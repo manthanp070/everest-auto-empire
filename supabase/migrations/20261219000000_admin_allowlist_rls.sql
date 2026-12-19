@@ -85,7 +85,7 @@ DROP POLICY IF EXISTS "Admin delete enquiries" ON public.enquiries;
 
 CREATE POLICY "Visitors can submit enquiries"
 ON public.enquiries FOR INSERT
-TO anon
+TO anon, authenticated
 WITH CHECK (true);
 
 CREATE POLICY "Approved admins can manage enquiries"
