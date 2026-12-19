@@ -1,23 +1,41 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck, FileCheck, IndianRupee, Star, Users, CarFront, ArrowRight } from 'lucide-react';
 
-const SHOWROOM_IMAGE = '/IMG_d707182a-bdba-46ac-98db-34428eacd35c.jpg';
+const SHOWROOM_IMAGE = '/IMG_cdd9234e-2e13-4264-8052-82615bac13fb.jpg';
 
 export default function About() {
   return (
     <div>
-      <section className="relative">
-        <img
-          src={SHOWROOM_IMAGE}
-          alt="Everest Auto Empire showroom"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-ink-950/80" />
-        <div className="container-x relative flex min-h-[280px] flex-col justify-center py-16">
-          <h1 className="font-display text-4xl font-bold text-white sm:text-5xl">About Us</h1>
-          <p className="mt-3 max-w-xl text-ink-200">
-            A name families across Gujarat trust for genuine second hand cars.
-          </p>
+      <section className="overflow-hidden bg-ink-950">
+        <div className="container-x grid min-h-[440px] lg:grid-cols-[0.86fr_1.14fr]">
+          <div className="flex flex-col justify-center py-14 sm:py-16 lg:py-20 lg:pr-14">
+            <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">
+              <span className="h-px w-10 bg-brand-500" />
+              About Everest Auto Empire
+            </div>
+            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
+              Trust is built one car at a time.
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-200 sm:text-lg">
+              A genuine second hand car showroom in Rajkot, helping families across Gujarat buy
+              with confidence.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5 text-sm text-ink-300">
+              <span><strong className="text-white">170-point</strong> inspection</span>
+              <span><strong className="text-white">Complete</strong> documentation</span>
+            </div>
+          </div>
+          <div className="relative min-h-[280px] overflow-hidden border-t-4 border-brand-500 lg:min-h-[440px] lg:border-l-4 lg:border-t-0">
+            <img
+              src={SHOWROOM_IMAGE}
+              alt="Inside the Everest Auto Empire showroom in Rajkot"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-950/65 via-transparent to-transparent" />
+            <p className="absolute bottom-5 left-5 text-xs font-semibold uppercase tracking-[0.18em] text-white sm:bottom-7 sm:left-7">
+              Our showroom · Rajkot
+            </p>
+          </div>
         </div>
       </section>
 

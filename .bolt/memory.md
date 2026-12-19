@@ -18,15 +18,16 @@
 
 - Responsive mobile + desktop; mobile-first given traffic source.
 - Tailwind CSS styling; lucide-react icons (per `.bolt/prompt` conventions).
-- Real owner-supplied logo used in header, footer, and favicon; real showroom photos used instead of stock imagery.
+- Real owner-supplied logo in header, footer, favicon; real showroom photos preferred over stock/generated imagery.
 - Palette: **gold-and-black**.
-- Home hero (v2, current): full previous hero removed and replaced with a cinematic showroom background, refined gold branding, bottom-aligned content composition, compact trust rail (quality checks, documentation, fair pricing), clear car-browsing and call CTAs, clean responsive behavior. Reads like a premium automotive brand rather than text over signage.
-- Responsive spacing; prevent horizontal overflow; trust badges on home; car photo galleries; prominent Call/WhatsApp buttons on car details.
+- Hero direction (v3, current): cinematic generated background replaced by **real photography in clean split layouts** — exterior photo on Home with dark information panel, gold accents, browsing + call CTAs, trust details; interior photo on About with stronger brand message and refined split layout. The generated sunset image is fully removed.
+- Calmer typography and realistic image treatment; layouts should feel consistent, not generated.
+- Responsive spacing; prevent horizontal overflow; car photo galleries; prominent Call/WhatsApp buttons on car details.
 - Admin edits reflect on site immediately (data-driven content).
 
 ## Decisions, constraints & rationale
 
-- Stack: Vite + React + Tailwind, `@/` path alias, Supabase (database, auth, storage).
+- Stack: Vite + React + Tailwind, `@/` path alias, Supabase (database, auth, storage) — already integrated; do not re-provision or reconnect.
 - Supabase storage bucket for car photos: public read, admin-only write.
 - Admin auth via Supabase Auth; admin account created via a one-time edge function (since removed). Credentials never stored in memory.
 - Router installed for public + admin routes with auth guard on admin.
@@ -42,4 +43,4 @@
 - Admin password change workflow assumed available via account settings; confirm with owner.
 - Domain/deployment details not yet specified.
 - Exact pricing display strategy and financing partner details pending verification.
-- Hero v2 awaits owner feedback; may need further iteration.
+- Hero v3 (real-photo split layouts) awaits owner feedback; may need further iteration.
