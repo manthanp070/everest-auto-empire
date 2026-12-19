@@ -8,6 +8,3 @@ enable_anonymous_sign_ins = false
 
 [auth.email]
 enable_signup = false
-
-[functions.setup-admin]
-verify_jwt = false
