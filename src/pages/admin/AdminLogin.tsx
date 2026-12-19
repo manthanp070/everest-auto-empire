@@ -5,26 +5,35 @@ import { supabase } from '@/lib/supabase';
 import { useAdminAuth } from '@/lib/adminAuth';
 
 export default function AdminLogin() {
-  const { session, loading } = useAdminAuth();
+  const { session, isAdmin, loading } = useAdminAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
 
-  if (!loading && session) return <Navigate to="/admin" replace />;
+  if (!loading && session && isAdmin) return <Navigate to="/admin" replace />;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
     setError('');
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) {
+    const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+    if (signInError) {
       setError('Incorrect email or password. Please try again.');
       setBusy(false);
-    } else {
-      navigate('/admin', { replace: true });
+      return;
     }
+
+    const { data: approved, error: approvalError } = await supabase.rpc('is_admin');
+    if (approvalError || approved !== true) {
+      await supabase.auth.signOut();
+      setError('This account is not approved for the admin panel.');
+      setBusy(false);
+      return;
+    }
+
+    navigate('/admin', { replace: true });
   }
 
   const inputClass =
